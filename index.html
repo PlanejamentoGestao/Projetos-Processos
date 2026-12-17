@@ -17,7 +17,7 @@
   --command:#D5E7F0;--command-line:#BDD4E0;
   --line:#C9D6DE;--line-soft:#DCE5EA;
   --text:#3E4B55;--muted:#6B7984;--title:#003A79;--accent:#008BC9;
-  --st-done:#003A79;--st-progress:#4F7F25;--st-late:#B86E00;--st-not:#6F7C86;--st-off:#7D6F8C;--st-other:#1F7489;
+  --st-done:#003A79;--st-progress:#4F7F25;--st-late:#B86E00;--st-not:#6F7C86;--st-off:#C62828;--st-other:#1F7489;
   --track:#D4E0E7;--card-shadow:0 10px 24px rgba(0,45,77,.10);
 }
 body.dark{
@@ -25,7 +25,7 @@ body.dark{
   --command:#173C53;--command-line:#376078;
   --line:#34566A;--line-soft:#2A4A5E;
   --text:#DCE6EC;--muted:#A6B8C4;--title:#BFE3F7;--accent:#66C4EC;
-  --st-done:#A9D8F4;--st-progress:#A8CF77;--st-late:#F2BC62;--st-not:#AFBCC5;--st-off:#C3B6D3;--st-other:#8FD6E6;
+  --st-done:#A9D8F4;--st-progress:#A8CF77;--st-late:#F2BC62;--st-not:#AFBCC5;--st-off:#FF8A80;--st-other:#8FD6E6;
   --track:#29485D;--card-shadow:0 12px 26px rgba(0,0,0,.30);
 }
 *{box-sizing:border-box}
@@ -233,8 +233,7 @@ body.dark .pag-tag.nota{background:#2F2A55;color:#C9BFFF;box-shadow:inset 0 0 0 
 .risk-list button:hover{color:var(--accent)}
 .risk-more{display:inline-block;margin:8px 0 0;cursor:help;text-decoration:underline dotted}
 .risk-list small{flex:none;font-weight:700;color:var(--st-late)}
-.risk-list small.vencido{color:#C62828}
-body.dark .risk-list small.vencido{color:#FF8A80}
+.risk-list small.vencido{color:var(--st-late)}
 .legend{display:flex;flex-wrap:wrap;gap:16px;margin:8px 0 14px;font-size:10px;color:var(--muted)}
 .legend i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:3px;vertical-align:-1px}
 .seg-g{background:#E2A13C}.seg-p{background:#003A79}.seg-c{background:#7D6F8C}.seg-n{background:#E2A13C}.seg-v{background:#4FB3C8}.seg-a{background:#5E9E6E}.seg-f{background:#E2A13C}
@@ -473,13 +472,18 @@ body.dark .rel-etapas{background:#17435C;color:#CFEAF8}
 .modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,29,47,.62)}
 .modal-box{position:relative;width:100%;max-width:920px;max-height:90vh;overflow:auto;background:var(--surface);border-radius:18px;box-shadow:0 25px 70px rgba(0,29,47,.35)}
 .report-box{max-width:620px}
-.modal-head{position:relative;padding:22px 120px 20px 26px;background:linear-gradient(120deg,var(--navy),var(--brand));color:#fff;border-radius:18px 18px 0 0}
+.modal-head{position:relative;padding:22px 230px 20px 26px;background:linear-gradient(120deg,var(--navy),var(--brand));color:#fff;border-radius:18px 18px 0 0}
 .person-head{display:flex;align-items:center;gap:16px}
 .person-head .avatar{width:64px;height:64px;font-size:19px;border-color:#fff}
 .modal-kicker{font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-3)}
 .modal-head h2{margin:6px 0;font-size:23px;line-height:1.2}
 .modal-head p{margin:0;font-size:11px;opacity:.9}
 .modal-close{position:absolute;right:20px;top:20px;padding:7px 12px;border:1px solid rgba(255,255,255,.35);border-radius:8px;background:rgba(255,255,255,.12);color:#fff;font-size:10px;font-weight:700}
+.modal-acoes{position:absolute;right:20px;top:20px;display:flex;align-items:center;gap:8px}
+.modal-acoes .modal-close{position:static}
+.modal-link{padding:7px 12px;border:1px solid rgba(255,255,255,.35);border-radius:8px;background:rgba(255,255,255,.12);color:#fff;font-size:10px;font-weight:700;white-space:nowrap}
+.modal-link:hover{background:rgba(255,255,255,.22)}
+.modal-link-input{width:min(320px,60vw);height:30px;padding:0 10px;border:1px solid rgba(255,255,255,.5);border-radius:8px;background:#fff;color:#003A79;font-size:11px}
 .modal-close:hover{background:rgba(255,255,255,.22)}
 .modal-body{padding:22px 26px 26px}
 .detail-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
@@ -507,15 +511,14 @@ body.dark .detail-box{background:#0E2639}
 .timeline{display:grid;gap:10px}
 .step{display:grid;grid-template-columns:12px 1fr;gap:10px}
 .step .dot{width:12px;height:12px;margin-top:2px;border-radius:50%;background:var(--track);border:2px solid var(--line)}
-.step.done .dot{background:#2B9C84;border-color:#2B9C84}
-.step.current .dot{background:#E69A36;border-color:#E69A36}
-.step.late .dot{background:#C62828;border-color:#C62828}
-.atraso-tag{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:#FDECEA;color:#C62828;font-size:8.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;vertical-align:1px;white-space:nowrap}
-body.dark .step.late .dot{background:#FF8A80;border-color:#FF8A80}
-body.dark .atraso-tag{background:#4A1F1F;color:#FF8A80}
-.step.other .dot{background:#4FB3C8;border-color:#4FB3C8}
-.step.other p:first-of-type{color:#1F7489}
-body.dark .step.other p:first-of-type{color:#8FD6E6}
+.step.done .dot{background:var(--st-done);border-color:var(--st-done)}
+.step.current .dot{background:var(--st-progress);border-color:var(--st-progress)}
+.step.late .dot{background:var(--st-late);border-color:var(--st-late)}
+.step.off .dot{background:var(--st-off);border-color:var(--st-off)}
+.step.other .dot{background:var(--st-other);border-color:var(--st-other)}
+.step.pend .dot{background:var(--st-not);border-color:var(--st-not)}
+.atraso-tag{color:var(--st-late)}
+.step.other p:first-of-type{color:var(--st-other)}
 .step h4{margin:0;font-size:11px;color:var(--title)}
 .step p{margin:2px 0 0;font-size:10px;color:var(--muted)}
 .step .step-desc{margin-top:4px;font-size:10.5px;line-height:1.45;color:var(--text)}
@@ -598,6 +601,35 @@ body.dark .footer{color:#A6B8C4}
   .radar-legend div{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
   .footer{flex-direction:column}
 }
+
+/* ---------- Conferência de dados ---------- */
+.conf-filtros{grid-template-columns:repeat(3,minmax(0,1fr)) 96px}
+.conf-resumo{display:flex;flex-wrap:wrap;gap:10px}
+.conf-chip{display:flex;align-items:center;gap:10px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--title);font-size:11px;font-weight:700;cursor:pointer}
+.conf-chip b{font-size:22px}
+.conf-chip[aria-pressed="true"]{border-color:var(--brand-2);box-shadow:0 0 0 2px var(--brand-2) inset}
+.conf-grupo{border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden;margin-bottom:12px}
+.conf-grupo>summary{display:flex;align-items:center;gap:10px;padding:13px 18px;list-style:none;cursor:pointer;font-size:13px;font-weight:800;color:var(--title)}
+.conf-grupo>summary::-webkit-details-marker{display:none}
+.conf-grupo>summary::before{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .18s;flex:none}
+.conf-grupo[open]>summary::before{transform:rotate(45deg)}
+.conf-grupo>summary small{margin-left:auto;font-size:11px;color:var(--muted)}
+.conf-dica{margin:0;padding:0 18px 10px 35px;font-size:11px;color:var(--muted)}
+.conf-row{display:grid;grid-template-columns:96px minmax(0,1.1fr) minmax(0,1.6fr) minmax(0,2fr);gap:14px;align-items:center;width:100%;padding:10px 18px;border:0;border-top:1px solid var(--line-soft);background:transparent;color:inherit;text-align:left;font-size:11.5px}
+button.conf-row:hover,button.conf-row:focus-visible{background:var(--surface-3);outline:none}
+.conf-row .onde{color:var(--muted);font-size:10.5px}
+.conf-row .item{font-weight:700;color:var(--title);overflow-wrap:anywhere}
+.conf-row .det{color:var(--text);overflow-wrap:anywhere}
+.nivel{justify-self:start;padding:3px 9px;border-radius:999px;font-size:8.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.nivel.n-corrigir{background:var(--brand);color:#fff}
+.nivel.n-conferir{background:#DFF2FA;color:#00639A}
+.nivel.n-acompanhar{background:#FBEFD9;color:#8A5200}
+.nivel.n-informativo{background:var(--surface-3);color:var(--muted)}
+body.dark .nivel.n-corrigir{background:#0C63AA}
+body.dark .nivel.n-conferir{background:#17435C;color:#CFEAF8}
+body.dark .nivel.n-acompanhar{background:#4A3A1C;color:#F2BC62}
+.conf-ok{padding:40px 20px;text-align:center;color:var(--muted);font-size:13px;border:1px dashed var(--line);border-radius:14px}
+@media(max-width:860px){.conf-filtros{grid-template-columns:1fr 1fr}.conf-row{grid-template-columns:1fr;gap:4px}}
 
 /* ---------- Relatório para impressão / PDF ---------- */
 #printArea{display:none}
@@ -770,6 +802,18 @@ body.dark .footer{color:#A6B8C4}
   <div class="cards"></div>
 </section>
 
+<!-- Conferência de dados: fora do menu, aberta pelo endereço do portal terminado em #conferencia -->
+<section id="conferencia" class="page" hidden>
+  <div class="page-header"><div><h2>Conferência de dados</h2><p>O que vale corrigir ou conferir nas planilhas. Esta aba não aparece no menu: abra pelo endereço do portal terminado em <b>#conferencia</b>.</p></div><div class="page-count" id="confTotal"></div></div>
+  <div class="filter-bar conf-filtros">
+    <label class="fl"><span>Área</span><select id="confArea" class="filter"><option value="">Todas as áreas</option></select></label>
+    <label class="fl"><span>Nível</span><select id="confNivel" class="filter"><option value="">Todos os níveis</option></select></label>
+    <label class="fl"><span>Aba da planilha</span><select id="confAba" class="filter"><option value="">Todas as abas</option></select></label>
+    <button type="button" class="filter-clear" id="confLimpar">Limpar</button>
+  </div>
+  <div class="conf-resumo" id="confResumo"></div>
+  <div id="confLista"></div>
+</section>
 </main>
 
 <footer class="footer">
@@ -818,7 +862,7 @@ body.dark .footer{color:#A6B8C4}
    títulos das colunas. Vazio no modelo: o fluxo preenche a cada atualização.
    ========================================================= */
 /* DATA_START */
-const DATA = {"atualizadoEm":"2026-12-17T11:05:23.1623990Z","fontes":[{"area":"Processos","projetos":[{"@odata.etag":"","ItemInternalId":"86314402-4898-495e-88a5-fc8892c3ebbe","Projeto/Atividade":"Projeto","Projeto":"1 FASE | Elaboração do ambiente para acompanhamento de projetos e atividades","Descrição":"Elaborar um ambiente onde reuna tudo que é realizado pelas equipes da superintendência de Planejamento e Gestão","Quantidade de Etapas":"13","Percentual":"0.230769230769231","Data Início":"46363","Previsão de Finalização":"46402","Data Real de Finalização":"","Áreas Envolvidas":"Processos; Gestão Corporativa","Ferramentas":"Claude; GitHub; Power Automate; Sharepoint","Responsáveis pela Execução do Projeto":"Táila Moreira; Tathiana Queres","Link/Arquivo de Apoio":"https://planejamentogestao.github.io/Projetos-Processos/#home; https://planejamentogestao.github.io/Projetos-Processos/#projetos; https://planejamentogestao.github.io/Projetos-Processos/#atividades","Ano da Atividade":"2026","Periodicidade":"","Área Solicitante":"Planejamento e Gestão","Melhorias Implementadas":"","Pontos de Atenção":"Realizar a leitura da aba \"Leia-me\" da planilha para o devido preenchimento; Atualizar a API do GitHub de 90 em 90 dias, dentro do Power Automate","Prioridade":"Média","Observações":"Linha de exemplo: substitua pelos dados reais ou apague a linha (clique direito › Excluir › Linhas da Tabela).","Grande Projeto":"Sim","Link HTML":"https://planejamentogestao.github.io/Projetos-Processos/#home"},{"@odata.etag":"","ItemInternalId":"bda1a4a2-d6ef-420c-b070-0d2ba03b5c35","Projeto/Atividade":"Atividade","Projeto":"Mapa das Escolas Unidades e Programas","Descrição":"Atualização do mapa de atendimentos voltados as escolas e unidades da FGV.","Quantidade de Etapas":"8","Percentual":"0","Data Início":"46388","Previsão de Finalização":"46402","Data Real de Finalização":"","Áreas Envolvidas":"Processos; Marketing Escolas e Unidades","Ferramentas":"Miro","Responsáveis pela Execução do Projeto":"Táila Moreira; Tathiana Queres","Link/Arquivo de Apoio":"https://miro.com/app/board/uXjVG3lWMsA=/?share_link_id=414254850459","Ano da Atividade":"2027","Periodicidade":"Bimestral","Área Solicitante":"Marketing Escolas e Unidades","Melhorias Implementadas":"Futuro: Utilização da IA para atualização automática.","Pontos de Atenção":"Validar o mapa com os gerentes das verticais e checar se os antendimentos anteriores continuam em evidência.","Prioridade":"","Observações":"Linha de exemplo: substitua pelos dados reais ou apague a linha (clique direito › Excluir › Linhas da Tabela).","Grande Projeto":"","Link HTML":""}],"etapasProjetos":[{"@odata.etag":"","ItemInternalId":"77130fac-5b02-4874-ab0b-5c0bf92060e1","Nome do Projeto":"1 FASE | Elaboração do ambiente para acompanhamento de projetos e atividades","Ordem de Etapas":"1","Etapa":"Levantamento","Status":"Concluída","Data Início":"46367","Data de Previsão para Encerramento":"46367","Data Real de Encerramento":"","Responsáveis pela Execução da Etapa":"Táila Moreira","Área do Responsável pela Execução da Etapa":"Processos","Esforço Estimado (horas)":"8","Observações":"Linha de exemplo: substitua pelos dados reais ou apague a linha (clique direito › Excluir › Linhas da Tabela).","Comentários Semanais":"EXEMPLO: 11/01/2027 - Reunião inicial com a área de Compras.\nEXEMPLO: 18/01/2027 - Fluxo atual desenhado; falta validar com a coordenação."},{"@odata.etag":"","ItemInternalId":"f0bbcfaa-74c6-4131-b48a-18ce76472c73","Nome do Projeto":"1 FASE | Elaboração do ambiente para acompanhamento de projetos e atividades","Ordem de Etapas":"2","Etapa":"Reunião de análise da base - 1ª análise","Status":"Concluída","Data Início":"46367","Data de Previsão para Encerramento":"46367","Data Real de Encerramento":"","Responsáveis pela Execução da Etapa":"Táila Moreira","Área do Responsável pela Execução da Etapa":"Processos","Esforço Estimado (horas)":"8","Observações":"","Comentários Semanais":""},{"@odata.etag":"","ItemInternalId":"c8975371-4914-4267-ac2d-2e48866fb61b","Nome do Projeto":"1 FASE | Elaboração do ambiente para acompanhamento de projetos e atividades","Ordem de Etapas":"3","Etapa":"Ajustes na base","Status":"Concluída","Data Início":"46370","Data de Previsão para Encerramento":"46371","Data Real de Encerramento":"","Responsáveis pela Execução da Etapa":"Táila Moreira","Área do Responsável pela Execução da Etapa":"Processos","Esforço Estimado (horas)":"16","Observações":"","Comentários Semanais":""},{"@odata.etag":"","ItemInternalId":"992da22d-29de-4055-893e-a18230a15427","Nome do Projeto":"1 FASE | Elaboração do ambiente para acompanhamento de projetos e atividades","Ordem de Etapas":"4","Etapa":"Disponibilização da base para preenchimento com as informações da área de Processos","Status":"Em andamento","Data Início":"46372","Data de Previsão para Encerramento":"46385","Data Real de Encerramento":"","Responsáveis pela Execução da Etapa":"Táila Moreira","Área do Responsável pela Execução da Etapa":"Processos","Esforço Estimado (horas)":"72","Observações":"","Comentários Semanais":""},{"@odata.etag":"","ItemInternalId":"f7cec58e-41e8-4cec-a100-fb7c489fff7f","Nome do Projeto":"1 FASE | Elaboração do ambiente para acompanhamento de projetos e atividades","Ordem de Etapas":"5","Etapa":"Disponibilização da base para preenchimento com as informações da área de Gestão Corporativa","Status":"Em andamento","Data Início":"46372","Data de Previsão para Encerramento":"46385","Data Real de Encerramento":"","Responsáveis pela Execução da Etapa":"Maria Cecília Rodrigues; Maira Paula Oliveira","Área do Responsável pela Execução da Etapa":"Gestão Corporativa","Esforço Estimado (horas)":"72","Observações":"","Comentários Semanais":""},{"@odata.etag":"","ItemInternalId":"5548db8b-dac6-447f-a62d-7045b14a09b9","Nome do Projeto":"1 FASE | Elaboração do ambiente para acompanhamento de projetos e atividades","Ordem de Etapas":"6","Etapa":"Reunião de análise do ambiente","Status":"Não iniciada","Data Início":"46372","Data de Previsão para Encerramento":"46372","Data Real de Encerramento":"","Responsáveis pela Execução da Etapa":"Táila Moreira","Área do Responsável pela Execução da Etapa":"Processos","Esforço Estimado (horas)":"8","Observações":"","Comentários Semanais":""},{"@odata.etag":"","ItemInternalId":"ff67aef7-7f2e-42ab-bbf5-ec9b2954a830","Nome do Projeto":"1 FASE | Elaboração do ambiente para acompanhamento de projetos e atividades","Ordem de Etapas":"7","Etapa":"Ajustes no ambiente","Status":"Não iniciada","Data Início":"46373","Data de Previsão para Encerramento":"46374","Data Real de Encerramento":"","Responsáveis pela Execução da Etapa":"Táila Moreira","Área do Responsável pela Execução da Etapa":"Processos","Esforço Estimado (horas)":"16","Observações":"","Comentários Semanais":""},{"@odata.etag":"","ItemInternalId":"e0a6508c-3cce-4778-9b30-8fd368579764","Nome do Projeto":"1 FASE | Elaboração do ambiente para acompanhamento de projetos e atividades","Ordem de Etapas":"8","Etapa":"Reunião de revisão dos ajustes realizados na base e no ambiente","Status":"Não iniciada","Data Início":"46392","Data de Previsão para Encerramento":"46392","Data Real de Encerramento":"","Responsáveis pela Execução da Etapa":"Táila Moreira","Área do Responsável pela Execução da Etapa":"Processos","Esforço Estimado (horas)":"8","Observações":"","Comentários Semanais":""},{"@odata.etag":"","ItemInternalId":"e07fd42f-05bd-469b-b5ad-6b6fa0851749","Nome do Projeto":"1 FASE | Elaboração do ambiente para acompanhamento de projetos e atividades","Ordem de Etapas":"9","Etapa":"Possíveis ajustes","Status":"Não iniciada","Data Início":"46393","Data de Previsão para Encerramento":"46395","Data Real de Encerramento":"","Responsáveis pela Execução da Etapa":"Táila Moreira","Área do Responsável pela Execução da Etapa":"Processos","Esforço Estimado (horas)":"24","Observações":"","Comentários Semanais":""},{"@odata.etag":"","ItemInternalId":"79783659-66d9-4d17-9f3d-5680d9b76f7d","Nome do Projeto":"1 FASE | Elaboração do ambiente para acompanhamento de projetos e atividades","Ordem de Etapas":"10","Etapa":"Apresentação para a Carol","Status":"Não iniciada","Data Início":"46398","Data de Previsão para Encerramento":"46398","Data Real de Encerramento":"","Responsáveis pela Execução da Etapa":"Táila Moreira","Área do Responsável pela Execução da Etapa":"Processos","Esforço Estimado (horas)":"8","Observações":"","Comentários Semanais":""},{"@odata.etag":"","ItemInternalId":"7cffa956-0182-488e-a5c9-19c7f68285b2","Nome do Projeto":"1 FASE | Elaboração do ambiente para acompanhamento de projetos e atividades","Ordem de Etapas":"11","Etapa":"Possíveis ajustes","Status":"Não iniciada","Data Início":"46399","Data de Previsão para Encerramento":"46401","Data Real de Encerramento":"","Responsáveis pela Execução da Etapa":"Táila Moreira","Área do Responsável pela Execução da Etapa":"Processos","Esforço Estimado (horas)":"24","Observações":"","Comentários Semanais":""},{"@odata.etag":"","ItemInternalId":"8315c8fe-8ac6-4b79-ab25-579f596bff1b","Nome do Projeto":"1 FASE | Elaboração do ambiente para acompanhamento de projetos e atividades","Ordem de Etapas":"12","Etapa":"Disponibilzação do Painel para Utilização - 1º módulo","Status":"Não iniciada","Data Início":"","Data de Previsão para Encerramento":"","Data Real de Encerramento":"","Responsáveis pela Execução da Etapa":"Táila Moreira","Área do Responsável pela Execução da Etapa":"Processos","Esforço Estimado (horas)":"","Observações":"","Comentários Semanais":""},{"@odata.etag":"","ItemInternalId":"3b41056e-a37f-4a85-8759-dafe2f6ef2b5","Nome do Projeto":"1 FASE | Elaboração do ambiente para acompanhamento de projetos e atividades","Ordem de Etapas":"13","Etapa":"Acompanhamento e ajustes necessário ","Status":"Não iniciada","Data Início":"","Data de Previsão para Encerramento":"","Data Real de Encerramento":"","Responsáveis pela Execução da Etapa":"Táila Moreira","Área do Responsável pela Execução da Etapa":"Processos","Esforço Estimado (horas)":"","Observações":"","Comentários Semanais":""}],"etapasAtividades":[{"@odata.etag":"","ItemInternalId":"6b9b1f48-a9e5-4cfc-98fe-2fec2e1c67cb","Nome da Atividade":"Mapa das Escolas Unidades e Programas","Ordem de Etapas":"1","Etapa":"Checagem da estrutura atual e atualizar com novos colaboradores","Status":"Não iniciada","Data Início":"46391","Data de Previsão para Encerramento":"46392","Data Real de Encerramento":"","Descrição da Etapa":"Receber as bases das áreas e conferir se estão completas.","Responsáveis pela Execução da Etapa":"Táila Moreira","Área do Responsável pela Execução da Etapa":"Processos","Esforço Estimado (horas)":"16","Observações":"Linha de exemplo: substitua pelos dados reais ou apague a linha (clique direito › Excluir › Linhas da Tabela).","Comentários Semanais":""},{"@odata.etag":"","ItemInternalId":"114b51af-dbba-4b9a-b094-25862ec65e9d","Nome da Atividade":"Mapa das Escolas Unidades e Programas","Ordem de Etapas":"2","Etapa":"Encaminhamento de e-mail para os gerentes das verticais","Status":"Não iniciada","Data Início":"46392","Data de Previsão para Encerramento":"46392","Data Real de Encerramento":"","Descrição da Etapa":"","Responsáveis pela Execução da Etapa":"Táila Moreira","Área do Responsável pela Execução da Etapa":"Processos","Esforço Estimado (horas)":"8","Observações":"","Comentários Semanais":""},{"@odata.etag":"","ItemInternalId":"cc0ff41f-147f-4edc-848c-7d263501472c","Nome da Atividade":"Mapa das Escolas Unidades e Programas","Ordem de Etapas":"3","Etapa":"Retorno dos gerentes","Status":"Não iniciada","Data Início":"46392","Data de Previsão para Encerramento":"46395","Data Real de Encerramento":"","Descrição da Etapa":"","Responsáveis pela Execução da Etapa":"Gerentes Marketing Escolas e Unidade","Área do Responsável pela Execução da Etapa":"Marketing Escolas e Unidades","Esforço Estimado (horas)":"32","Observações":"","Comentários Semanais":""},{"@odata.etag":"","ItemInternalId":"36107289-0eb0-41f0-a7de-217ed77d1091","Nome da Atividade":"Mapa das Escolas Unidades e Programas","Ordem de Etapas":"4","Etapa":"Atualização do Mapa, caso seja necessário","Status":"Não iniciada","Data Início":"46398","Data de Previsão para Encerramento":"46399","Data Real de Encerramento":"","Descrição da Etapa":"","Responsáveis pela Execução da Etapa":"Táila Moreira","Área do Responsável pela Execução da Etapa":"Processos","Esforço Estimado (horas)":"16","Observações":"","Comentários Semanais":""},{"@odata.etag":"","ItemInternalId":"dd95682f-8a42-4b81-95b2-f408195c9846","Nome da Atividade":"Mapa das Escolas Unidades e Programas","Ordem de Etapas":"5","Etapa":"Encaminhamento e aprovação da Tathy","Status":"Não iniciada","Data Início":"46399","Data de Previsão para Encerramento":"46400","Data Real de Encerramento":"","Descrição da Etapa":"","Responsáveis pela Execução da Etapa":"Tathiana Queres","Área do Responsável pela Execução da Etapa":"Processos","Esforço Estimado (horas)":"16","Observações":"","Comentários Semanais":""},{"@odata.etag":"","ItemInternalId":"0a47c4b0-ae89-44cd-b8f3-a63e486cb491","Nome da Atividade":"Mapa das Escolas Unidades e Programas","Ordem de Etapas":"6","Etapa":"Realização de ajustes solicitados","Status":"Não iniciada","Data Início":"46400","Data de Previsão para Encerramento":"46400","Data Real de Encerramento":"","Descrição da Etapa":"","Responsáveis pela Execução da Etapa":"Táila Moreira","Área do Responsável pela Execução da Etapa":"Processos","Esforço Estimado (horas)":"8","Observações":"","Comentários Semanais":""},{"@odata.etag":"","ItemInternalId":"b886f1d8-8555-43b4-a255-591d7c93c612","Nome da Atividade":"Mapa das Escolas Unidades e Programas","Ordem de Etapas":"7","Etapa":"Encaminhamento e aprovação da Tathy","Status":"Não iniciada","Data Início":"46400","Data de Previsão para Encerramento":"46401","Data Real de Encerramento":"","Descrição da Etapa":"","Responsáveis pela Execução da Etapa":"Tathiana Queres","Área do Responsável pela Execução da Etapa":"Processos","Esforço Estimado (horas)":"16","Observações":"","Comentários Semanais":""},{"@odata.etag":"","ItemInternalId":"3cef73b9-3516-4a01-8621-f4ed8cfc10d9","Nome da Atividade":"Mapa das Escolas Unidades e Programas","Ordem de Etapas":"8","Etapa":"Aprovação e divulgação do mapa","Status":"Não iniciada","Data Início":"46401","Data de Previsão para Encerramento":"46401","Data Real de Encerramento":"","Descrição da Etapa":"","Responsáveis pela Execução da Etapa":"Táila Moreira","Área do Responsável pela Execução da Etapa":"Processos","Esforço Estimado (horas)":"8","Observações":"","Comentários Semanais":""}],"ferramentas":[{"@odata.etag":"","ItemInternalId":"11f62142-f2f3-46fe-90a2-610e513621d8","Ferramenta Estudadas":"Power Apps","Status":"Em utilização","Responsáveis pelo Estudo da Ferramenta":"Táila Moreira","Ano da Atividade":"2026","Finalidade":"Painéis de apresentações e utilidades","Link/Arquivo de Apoio":"","Data Início da Pesquisa":"46204","Data Final da Pesquisa":"46248","Tempo de Pesquisa e Testes (horas)":"264","Melhorias Implementadas":"Elaboração de pesquisas para localização dos documentos normativos da DICOM","Benefícios":"Possibilidade de implantar em computadores ou celulares; Simplificação na programação e regulagem; Facilidade no acesso as ferramentas e sites da Microsoft.","Limitações":"Leitura e entendimento de programação em low-code específica.","Pontos de Atenção":"As programações não são iguais as fórmulas do excel, mas existe semelhança na lógica do código de ambos.","Observações":"Linha de exemplo: substitua pelos dados reais ou apague a linha (clique direito › Excluir › Linhas da Tabela)."}],"equipe":[{"@odata.etag":"","ItemInternalId":"a2ab008a-4992-4b49-ba28-0b9d9f6afbdc","Nome":"Tathiana Queres","Cargo":"Coordenadora","Área":"Processos","Link da Foto":"https://i.postimg.cc/52x2yGqK/Tathiana-Queres1.png","Observações":"Linha de exemplo: substitua pelos dados reais ou apague a linha (clique direito › Excluir › Linhas da Tabela)."},{"@odata.etag":"","ItemInternalId":"732cdb35-1a31-43c3-b1cf-f47fa6b26266","Nome":"Letícia Rocha","Cargo":"Analista","Área":"Processos","Link da Foto":"https://i.postimg.cc/cgWPvH6Q/Leticia-Rocha-(1).png","Observações":""},{"@odata.etag":"","ItemInternalId":"31a228b0-de61-4028-8450-29cdd2b58f65","Nome":"Táila Moreira","Cargo":"Assistente","Área":"Processos","Link da Foto":"https://i.postimg.cc/PJq0R0fG/Taila-Moreira.png","Observações":""}]},{"area":"Gestão Corporativa","projetos":[{"@odata.etag":"","ItemInternalId":"ed231775-e4b8-4947-a422-1f37ac90e661","Projeto/Atividade":"Projeto","Projeto":"EXEMPLO 1","Descrição":"EXEMPLO 2","Quantidade de Etapas":"","Percentual":"","Data Início":"","Previsão de Finalização":"","Data Real de Finalização":"","Áreas Envolvidas":"","Ferramentas":"","Responsáveis pela Execução do Projeto":"","Link/Arquivo de Apoio":"","Ano da Atividade":"","Periodicidade":"","Área Solicitante":"","Melhorias Implementadas":"","Pontos de Atenção":"","Prioridade":"","Observações":"","Grande Projeto":"","Link HTML":""}],"etapasProjetos":[{"@odata.etag":"","ItemInternalId":"acd5bbd2-77e9-4dcd-822f-d48e517c4bd4","Nome do Projeto":"EXEMPLO 1","Ordem de Etapas":"","Etapa":"","Status":"","Data Início":"","Data de Previsão para Encerramento":"","Data Real de Encerramento":"","Responsáveis pela Execução da Etapa":"","Área do Responsável pela Execução da Etapa":"","Esforço Estimado (horas)":"","Observações":"","Comentários Semanais":""}],"etapasAtividades":[{"@odata.etag":"","ItemInternalId":"b901ab05-f0bc-4c8f-85ba-2b0a4316e2cd","Nome da Atividade":"","Ordem de Etapas":"","Etapa":"","Status":"","Data Início":"","Data de Previsão para Encerramento":"","Data Real de Encerramento":"","Descrição da Etapa":"","Responsáveis pela Execução da Etapa":"","Área do Responsável pela Execução da Etapa":"","Esforço Estimado (horas)":"","Observações":"","Comentários Semanais":""}],"ferramentas":[{"@odata.etag":"","ItemInternalId":"7e3b5a76-d727-45c1-8f1d-0827bbc13b6a","Ferramenta Estudadas":"EXEMPLO 1","Status":"","Responsáveis pelo Estudo da Ferramenta":"","Ano da Atividade":"","Finalidade":"","Link/Arquivo de Apoio":"","Data Início da Pesquisa":"","Data Final da Pesquisa":"","Tempo de Pesquisa e Testes (horas)":"","Melhorias Implementadas":"","Benefícios":"","Limitações":"","Pontos de Atenção":"","Observações":""}],"equipe":[{"@odata.etag":"","ItemInternalId":"7ab911b3-2f57-43cd-86d9-842315f30a2b","Nome":"Maria Cecília Rodrigues","Cargo":"Coordenadora","Área":"Gestão Corporativa","Link da Foto":"https://i.postimg.cc/WFVxd3tr/Cecilia-Rodrigues.png","Observações":"Linha de exemplo: substitua pelos dados reais ou apague a linha (clique direito › Excluir › Linhas da Tabela)."},{"@odata.etag":"","ItemInternalId":"1fe91f0b-4de4-433f-830a-bd78949250f7","Nome":"Maira Paula Oliveira","Cargo":"Assistente","Área":"Gestão Corporativa","Link da Foto":"https://i.postimg.cc/CMDNgQMD/Maira-Paula.png","Observações":""}]}]};
+const DATA = {"atualizadoEm":"2026-12-17T13:31:09.9818998Z","fontes":[{"area":"Processos","projetos":[{"@odata.etag":"","ItemInternalId":"966be86c-7bea-40d6-a80a-80f732dc2f8a","Projeto/Atividade":"Projeto","Projeto":"1 FASE | Elaboração do ambiente para acompanhamento de projetos e atividades","Descrição":"Elaborar um ambiente onde reuna tudo que é realizado pelas equipes da superintendência de Planejamento e Gestão","Quantidade de Etapas":"13","Percentual":"0.230769230769231","Data Início":"46363","Previsão de Finalização":"46402","Data Real de Finalização":"","Áreas Envolvidas":"Processos; Gestão Corporativa","Ferramentas":"Claude; GitHub; Power Automate; Sharepoint","Responsáveis pela Execução do Projeto":"Táila Moreira; Tathiana Queres","Link/Arquivo de Apoio":"https://planejamentogestao.github.io/Projetos-Processos/#home; https://planejamentogestao.github.io/Projetos-Processos/#projetos; https://planejamentogestao.github.io/Projetos-Processos/#atividades","Ano da Atividade":"2026","Periodicidade":"","Área Solicitante":"Planejamento e Gestão","Melhorias Implementadas":"","Pontos de Atenção":"Realizar a leitura da aba \"Leia-me\" da planilha para o devido preenchimento; Atualizar a API do GitHub de 90 em 90 dias, dentro do Power Automate","Prioridade":"Média","Observações":"Linha de exemplo: substitua pelos dados reais ou apague a linha (clique direito › Excluir › Linhas da Tabela).","Grande Projeto":"Sim","Link HTML":"https://planejamentogestao.github.io/Projetos-Processos/#home"},{"@odata.etag":"","ItemInternalId":"44598ec3-3ccb-4aed-9d7c-a65ae129571a","Projeto/Atividade":"Atividade","Projeto":"Mapa das Escolas Unidades e Programas","Descrição":"Atualização do mapa de atendimentos voltados as escolas e unidades da FGV.","Quantidade de Etapas":"8","Percentual":"0","Data Início":"46388","Previsão de Finalização":"46402","Data Real de Finalização":"","Áreas Envolvidas":"Processos; Marketing Escolas e Unidades","Ferramentas":"Miro","Responsáveis pela Execução do Projeto":"Táila Moreira; Tathiana Queres","Link/Arquivo de Apoio":"https://miro.com/app/board/uXjVG3lWMsA=/?share_link_id=414254850459","Ano da Atividade":"2027","Periodicidade":"Bimestral","Área Solicitante":"Marketing Escolas e Unidades","Melhorias Implementadas":"Futuro: Utilização da IA para atualização automática.","Pontos de Atenção":"Validar o mapa com os gerentes das verticais e checar se os antendimentos anteriores continuam em evidência.","Prioridade":"","Observações":"Linha de exemplo: substitua pelos dados reais ou apague a linha (clique direito › Excluir › Linhas da Tabela).","Grande Projeto":"","Link HTML":""}],"etapasProjetos":[{"@odata.etag":"","ItemInternalId":"616fb1fe-8119-4ae7-9aef-8ea131d32d0f","Nome do Projeto":"1 FASE | Elaboração do ambiente para acompanhamento de projetos e atividades","Ordem de Etapas":"1","Etapa":"Levantamento","Status":"Concluída","Data Início":"46367","Data de Previsão para Encerramento":"46367","Data Real de Encerramento":"","Responsáveis pela Execução da Etapa":"Táila Moreira","Área do Responsável pela Execução da Etapa":"Processos","Esforço Estimado (horas)":"8","Observações":"Linha de exemplo: substitua pelos dados reais ou apague a linha (clique direito › Excluir › Linhas da Tabela).","Comentários Semanais":"EXEMPLO: 11/01/2027 - Reunião inicial com a área de Compras.\nEXEMPLO: 18/01/2027 - Fluxo atual desenhado; falta validar com a coordenação."},{"@odata.etag":"","ItemInternalId":"bb107fc8-7358-4e33-b101-f7acbecd080d","Nome do Projeto":"1 FASE | Elaboração do ambiente para acompanhamento de projetos e atividades","Ordem de Etapas":"2","Etapa":"Reunião de análise da base - 1ª análise","Status":"Concluída","Data Início":"46367","Data de Previsão para Encerramento":"46367","Data Real de Encerramento":"","Responsáveis pela Execução da Etapa":"Táila Moreira","Área do Responsável pela Execução da Etapa":"Processos","Esforço Estimado (horas)":"8","Observações":"","Comentários Semanais":""},{"@odata.etag":"","ItemInternalId":"14c44ce0-5c84-4b77-ad86-aa635d583e93","Nome do Projeto":"1 FASE | Elaboração do ambiente para acompanhamento de projetos e atividades","Ordem de Etapas":"3","Etapa":"Ajustes na base","Status":"Concluída","Data Início":"46370","Data de Previsão para Encerramento":"46371","Data Real de Encerramento":"","Responsáveis pela Execução da Etapa":"Táila Moreira","Área do Responsável pela Execução da Etapa":"Processos","Esforço Estimado (horas)":"16","Observações":"","Comentários Semanais":""},{"@odata.etag":"","ItemInternalId":"30230e88-67c1-4b19-b330-5307018ab40d","Nome do Projeto":"1 FASE | Elaboração do ambiente para acompanhamento de projetos e atividades","Ordem de Etapas":"4","Etapa":"Disponibilização da base para preenchimento com as informações da área de Processos","Status":"Em andamento","Data Início":"46372","Data de Previsão para Encerramento":"46385","Data Real de Encerramento":"","Responsáveis pela Execução da Etapa":"Táila Moreira","Área do Responsável pela Execução da Etapa":"Processos","Esforço Estimado (horas)":"72","Observações":"","Comentários Semanais":""},{"@odata.etag":"","ItemInternalId":"21731a0e-e858-47a4-89fb-fc9203b39be9","Nome do Projeto":"1 FASE | Elaboração do ambiente para acompanhamento de projetos e atividades","Ordem de Etapas":"5","Etapa":"Disponibilização da base para preenchimento com as informações da área de Gestão Corporativa","Status":"Em andamento","Data Início":"46372","Data de Previsão para Encerramento":"46385","Data Real de Encerramento":"","Responsáveis pela Execução da Etapa":"Maria Cecília Rodrigues; Maira Paula Oliveira","Área do Responsável pela Execução da Etapa":"Gestão Corporativa","Esforço Estimado (horas)":"72","Observações":"","Comentários Semanais":""},{"@odata.etag":"","ItemInternalId":"dce85e7a-7369-495a-b1f3-bf2700838f4d","Nome do Projeto":"1 FASE | Elaboração do ambiente para acompanhamento de projetos e atividades","Ordem de Etapas":"6","Etapa":"Reunião de análise do ambiente","Status":"Não iniciada","Data Início":"46372","Data de Previsão para Encerramento":"46372","Data Real de Encerramento":"","Responsáveis pela Execução da Etapa":"Táila Moreira","Área do Responsável pela Execução da Etapa":"Processos","Esforço Estimado (horas)":"8","Observações":"","Comentários Semanais":""},{"@odata.etag":"","ItemInternalId":"9b311015-fb44-4a33-b766-4ac19cab596f","Nome do Projeto":"1 FASE | Elaboração do ambiente para acompanhamento de projetos e atividades","Ordem de Etapas":"7","Etapa":"Ajustes no ambiente","Status":"Não iniciada","Data Início":"46373","Data de Previsão para Encerramento":"46374","Data Real de Encerramento":"","Responsáveis pela Execução da Etapa":"Táila Moreira","Área do Responsável pela Execução da Etapa":"Processos","Esforço Estimado (horas)":"16","Observações":"","Comentários Semanais":""},{"@odata.etag":"","ItemInternalId":"1d116160-34b7-4060-9561-9f54ff18093f","Nome do Projeto":"1 FASE | Elaboração do ambiente para acompanhamento de projetos e atividades","Ordem de Etapas":"8","Etapa":"Reunião de revisão dos ajustes realizados na base e no ambiente","Status":"Não iniciada","Data Início":"46392","Data de Previsão para Encerramento":"46392","Data Real de Encerramento":"","Responsáveis pela Execução da Etapa":"Táila Moreira","Área do Responsável pela Execução da Etapa":"Processos","Esforço Estimado (horas)":"8","Observações":"","Comentários Semanais":""},{"@odata.etag":"","ItemInternalId":"d5a90026-8186-4884-8ea0-7ec2fc08c61a","Nome do Projeto":"1 FASE | Elaboração do ambiente para acompanhamento de projetos e atividades","Ordem de Etapas":"9","Etapa":"Possíveis ajustes","Status":"Não iniciada","Data Início":"46393","Data de Previsão para Encerramento":"46395","Data Real de Encerramento":"","Responsáveis pela Execução da Etapa":"Táila Moreira","Área do Responsável pela Execução da Etapa":"Processos","Esforço Estimado (horas)":"24","Observações":"","Comentários Semanais":""},{"@odata.etag":"","ItemInternalId":"08219725-deb1-463e-a92a-eb45c2d5447c","Nome do Projeto":"1 FASE | Elaboração do ambiente para acompanhamento de projetos e atividades","Ordem de Etapas":"10","Etapa":"Apresentação para a Carol","Status":"Não iniciada","Data Início":"46398","Data de Previsão para Encerramento":"46398","Data Real de Encerramento":"","Responsáveis pela Execução da Etapa":"Táila Moreira","Área do Responsável pela Execução da Etapa":"Processos","Esforço Estimado (horas)":"8","Observações":"","Comentários Semanais":""},{"@odata.etag":"","ItemInternalId":"720f529c-7b35-4b98-b6da-a660faaf0397","Nome do Projeto":"1 FASE | Elaboração do ambiente para acompanhamento de projetos e atividades","Ordem de Etapas":"11","Etapa":"Possíveis ajustes","Status":"Não iniciada","Data Início":"46399","Data de Previsão para Encerramento":"46401","Data Real de Encerramento":"","Responsáveis pela Execução da Etapa":"Táila Moreira","Área do Responsável pela Execução da Etapa":"Processos","Esforço Estimado (horas)":"24","Observações":"","Comentários Semanais":""},{"@odata.etag":"","ItemInternalId":"811ae912-f3a3-49da-996d-a80a3e8690d6","Nome do Projeto":"1 FASE | Elaboração do ambiente para acompanhamento de projetos e atividades","Ordem de Etapas":"12","Etapa":"Disponibilzação do Painel para Utilização - 1º módulo","Status":"Não iniciada","Data Início":"","Data de Previsão para Encerramento":"","Data Real de Encerramento":"","Responsáveis pela Execução da Etapa":"Táila Moreira","Área do Responsável pela Execução da Etapa":"Processos","Esforço Estimado (horas)":"","Observações":"","Comentários Semanais":""},{"@odata.etag":"","ItemInternalId":"766d105e-4aac-479f-a59d-d15271d6c32a","Nome do Projeto":"1 FASE | Elaboração do ambiente para acompanhamento de projetos e atividades","Ordem de Etapas":"13","Etapa":"Acompanhamento e ajustes necessário ","Status":"Não iniciada","Data Início":"","Data de Previsão para Encerramento":"","Data Real de Encerramento":"","Responsáveis pela Execução da Etapa":"Táila Moreira","Área do Responsável pela Execução da Etapa":"Processos","Esforço Estimado (horas)":"","Observações":"","Comentários Semanais":""}],"etapasAtividades":[{"@odata.etag":"","ItemInternalId":"3b949f9a-c661-4903-a5be-fd6188573fbe","Nome da Atividade":"Mapa das Escolas Unidades e Programas","Ordem de Etapas":"1","Etapa":"Checagem da estrutura atual e atualizar com novos colaboradores","Status":"Não iniciada","Data Início":"46391","Data de Previsão para Encerramento":"46392","Data Real de Encerramento":"","Descrição da Etapa":"Receber as bases das áreas e conferir se estão completas.","Responsáveis pela Execução da Etapa":"Táila Moreira","Área do Responsável pela Execução da Etapa":"Processos","Esforço Estimado (horas)":"16","Observações":"Linha de exemplo: substitua pelos dados reais ou apague a linha (clique direito › Excluir › Linhas da Tabela).","Comentários Semanais":""},{"@odata.etag":"","ItemInternalId":"c0e45d46-c167-4abd-84c8-df8cb02880fa","Nome da Atividade":"Mapa das Escolas Unidades e Programas","Ordem de Etapas":"2","Etapa":"Encaminhamento de e-mail para os gerentes das verticais","Status":"Não iniciada","Data Início":"46392","Data de Previsão para Encerramento":"46392","Data Real de Encerramento":"","Descrição da Etapa":"","Responsáveis pela Execução da Etapa":"Táila Moreira","Área do Responsável pela Execução da Etapa":"Processos","Esforço Estimado (horas)":"8","Observações":"","Comentários Semanais":""},{"@odata.etag":"","ItemInternalId":"05fa993d-cbd6-4c55-a7f0-1ccf58f23948","Nome da Atividade":"Mapa das Escolas Unidades e Programas","Ordem de Etapas":"3","Etapa":"Retorno dos gerentes","Status":"Não iniciada","Data Início":"46392","Data de Previsão para Encerramento":"46395","Data Real de Encerramento":"","Descrição da Etapa":"","Responsáveis pela Execução da Etapa":"Gerentes Marketing Escolas e Unidade","Área do Responsável pela Execução da Etapa":"Marketing Escolas e Unidades","Esforço Estimado (horas)":"32","Observações":"","Comentários Semanais":""},{"@odata.etag":"","ItemInternalId":"e0e009d1-1c55-4143-b789-ed05c46f2c1e","Nome da Atividade":"Mapa das Escolas Unidades e Programas","Ordem de Etapas":"4","Etapa":"Atualização do Mapa, caso seja necessário","Status":"Não iniciada","Data Início":"46398","Data de Previsão para Encerramento":"46399","Data Real de Encerramento":"","Descrição da Etapa":"","Responsáveis pela Execução da Etapa":"Táila Moreira","Área do Responsável pela Execução da Etapa":"Processos","Esforço Estimado (horas)":"16","Observações":"","Comentários Semanais":""},{"@odata.etag":"","ItemInternalId":"9e65d918-c851-47f4-906c-35e531ce5af4","Nome da Atividade":"Mapa das Escolas Unidades e Programas","Ordem de Etapas":"5","Etapa":"Encaminhamento e aprovação da Tathy","Status":"Não iniciada","Data Início":"46399","Data de Previsão para Encerramento":"46400","Data Real de Encerramento":"","Descrição da Etapa":"","Responsáveis pela Execução da Etapa":"Tathiana Queres","Área do Responsável pela Execução da Etapa":"Processos","Esforço Estimado (horas)":"16","Observações":"","Comentários Semanais":""},{"@odata.etag":"","ItemInternalId":"9c7579c9-7e94-4659-b440-42972f83a1d1","Nome da Atividade":"Mapa das Escolas Unidades e Programas","Ordem de Etapas":"6","Etapa":"Realização de ajustes solicitados","Status":"Não iniciada","Data Início":"46400","Data de Previsão para Encerramento":"46400","Data Real de Encerramento":"","Descrição da Etapa":"","Responsáveis pela Execução da Etapa":"Táila Moreira","Área do Responsável pela Execução da Etapa":"Processos","Esforço Estimado (horas)":"8","Observações":"","Comentários Semanais":""},{"@odata.etag":"","ItemInternalId":"2ce5d1ef-3cb1-40ca-824e-8a2bec9a2bd1","Nome da Atividade":"Mapa das Escolas Unidades e Programas","Ordem de Etapas":"7","Etapa":"Encaminhamento e aprovação da Tathy","Status":"Não iniciada","Data Início":"46400","Data de Previsão para Encerramento":"46401","Data Real de Encerramento":"","Descrição da Etapa":"","Responsáveis pela Execução da Etapa":"Tathiana Queres","Área do Responsável pela Execução da Etapa":"Processos","Esforço Estimado (horas)":"16","Observações":"","Comentários Semanais":""},{"@odata.etag":"","ItemInternalId":"885f5eed-8085-4f94-94e8-ed65ece33c0f","Nome da Atividade":"Mapa das Escolas Unidades e Programas","Ordem de Etapas":"8","Etapa":"Aprovação e divulgação do mapa","Status":"Não iniciada","Data Início":"46401","Data de Previsão para Encerramento":"46401","Data Real de Encerramento":"","Descrição da Etapa":"","Responsáveis pela Execução da Etapa":"Táila Moreira","Área do Responsável pela Execução da Etapa":"Processos","Esforço Estimado (horas)":"8","Observações":"","Comentários Semanais":""}],"ferramentas":[{"@odata.etag":"","ItemInternalId":"87a54585-54e7-4318-a955-99435f8d61b1","Ferramenta Estudadas":"Power Apps","Status":"Em utilização","Responsáveis pelo Estudo da Ferramenta":"Táila Moreira","Ano da Atividade":"2026","Finalidade":"Painéis de apresentações e utilidades","Link/Arquivo de Apoio":"","Data Início da Pesquisa":"46204","Data Final da Pesquisa":"46248","Tempo de Pesquisa e Testes (horas)":"264","Melhorias Implementadas":"Elaboração de pesquisas para localização dos documentos normativos da DICOM","Benefícios":"Possibilidade de implantar em computadores ou celulares; Simplificação na programação e regulagem; Facilidade no acesso as ferramentas e sites da Microsoft.","Limitações":"Leitura e entendimento de programação em low-code específica.","Pontos de Atenção":"As programações não são iguais as fórmulas do excel, mas existe semelhança na lógica do código de ambos.","Observações":"Linha de exemplo: substitua pelos dados reais ou apague a linha (clique direito › Excluir › Linhas da Tabela)."}],"equipe":[{"@odata.etag":"","ItemInternalId":"1df9173a-4b17-4617-a5ba-435e68f5f61f","Nome":"Tathiana Queres","Cargo":"Coordenadora","Área":"Processos","Link da Foto":"https://i.postimg.cc/52x2yGqK/Tathiana-Queres1.png","Observações":"Linha de exemplo: substitua pelos dados reais ou apague a linha (clique direito › Excluir › Linhas da Tabela)."},{"@odata.etag":"","ItemInternalId":"09b2f5e9-150b-435b-a007-fffd25a5f5db","Nome":"Letícia Rocha","Cargo":"Analista","Área":"Processos","Link da Foto":"https://i.postimg.cc/cgWPvH6Q/Leticia-Rocha-(1).png","Observações":""},{"@odata.etag":"","ItemInternalId":"78a5737c-bc9b-448a-bd3c-f81c125b704d","Nome":"Táila Moreira","Cargo":"Assistente","Área":"Processos","Link da Foto":"https://i.postimg.cc/PJq0R0fG/Taila-Moreira.png","Observações":""}]},{"area":"Gestão Corporativa","projetos":[{"@odata.etag":"","ItemInternalId":"c438edbb-210f-4cdc-9642-10bb91574018","Projeto/Atividade":"Projeto","Projeto":"EXEMPLO 1","Descrição":"EXEMPLO 2","Quantidade de Etapas":"","Percentual":"","Data Início":"","Previsão de Finalização":"","Data Real de Finalização":"","Áreas Envolvidas":"","Ferramentas":"","Responsáveis pela Execução do Projeto":"","Link/Arquivo de Apoio":"","Ano da Atividade":"","Periodicidade":"","Área Solicitante":"","Melhorias Implementadas":"","Pontos de Atenção":"","Prioridade":"","Observações":"","Grande Projeto":"","Link HTML":""}],"etapasProjetos":[{"@odata.etag":"","ItemInternalId":"a1e6e1a2-c1e0-4d84-b1db-28ca88746c31","Nome do Projeto":"EXEMPLO 1","Ordem de Etapas":"","Etapa":"","Status":"","Data Início":"","Data de Previsão para Encerramento":"","Data Real de Encerramento":"","Responsáveis pela Execução da Etapa":"","Área do Responsável pela Execução da Etapa":"","Esforço Estimado (horas)":"","Observações":"","Comentários Semanais":""}],"etapasAtividades":[{"@odata.etag":"","ItemInternalId":"30b2e23c-ebd4-4f63-983a-bb814b87b68e","Nome da Atividade":"","Ordem de Etapas":"","Etapa":"","Status":"","Data Início":"","Data de Previsão para Encerramento":"","Data Real de Encerramento":"","Descrição da Etapa":"","Responsáveis pela Execução da Etapa":"","Área do Responsável pela Execução da Etapa":"","Esforço Estimado (horas)":"","Observações":"","Comentários Semanais":""}],"ferramentas":[{"@odata.etag":"","ItemInternalId":"ed085d57-e0c1-4f0a-8832-a5f822aaf0ea","Ferramenta Estudadas":"EXEMPLO 1","Status":"","Responsáveis pelo Estudo da Ferramenta":"","Ano da Atividade":"","Finalidade":"","Link/Arquivo de Apoio":"","Data Início da Pesquisa":"","Data Final da Pesquisa":"","Tempo de Pesquisa e Testes (horas)":"","Melhorias Implementadas":"","Benefícios":"","Limitações":"","Pontos de Atenção":"","Observações":""}],"equipe":[{"@odata.etag":"","ItemInternalId":"1b96d20f-d181-4bf0-8ace-a76e98c62b37","Nome":"Maria Cecília Rodrigues","Cargo":"Coordenadora","Área":"Gestão Corporativa","Link da Foto":"https://i.postimg.cc/WFVxd3tr/Cecilia-Rodrigues.png","Observações":"Linha de exemplo: substitua pelos dados reais ou apague a linha (clique direito › Excluir › Linhas da Tabela)."},{"@odata.etag":"","ItemInternalId":"04c765de-1bb5-47a2-a83a-04bc1977f033","Nome":"Maira Paula Oliveira","Cargo":"Assistente","Área":"Gestão Corporativa","Link da Foto":"https://i.postimg.cc/CMDNgQMD/Maira-Paula.png","Observações":""}]}]};
 /* DATA_END */
 </script>
 
@@ -837,13 +881,15 @@ const DATA = {"atualizadoEm":"2026-12-17T11:05:23.1623990Z","fontes":[{"area":"P
 const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
 const esc=v=>String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-const norm=v=>String(v??'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+const norm=v=>String(v??'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
 const txt=v=>String(v??'').trim();
 const lista=v=>Array.isArray(v)?v.map(x=>String(x).trim()).filter(Boolean):String(v??'').split(/;|\n/).map(s=>s.trim()).filter(Boolean);
 const unicos=a=>[...new Set(a.filter(Boolean))];
 /* O fluxo pode entregar {fontes:[{area, tabelas...}, ...]} (uma por planilha): junta tudo aqui. */
 if(Array.isArray(DATA.fontes)){DATA.fontes.forEach(f=>{if(!f)return;Object.keys(f).forEach(k=>{if(!Array.isArray(f[k]))return;
-  DATA[k]=(DATA[k]||[]).concat(f[k].map(r=>Object.assign({},r,r['Área Gestora']||!f.area?{}:{'Área Gestora':f.area})))})})}
+  DATA[k]=(DATA[k]||[]).concat(f[k].map((r,n)=>Object.assign({},r,{_linha:n+2},r['Área Gestora']||!f.area?{}:{'Área Gestora':f.area})))})})}
+/* Linhas vazias das planilhas (sem nome do item): ficam fora do portal e aparecem só na Conferência de dados. */
+const IGNORADAS=[];
 /* Planilha nova de Processos/GC: "Projetos e Atividades" (chave projetos, com a coluna Tipo) e "Etapas" (chave etapas).
    Aqui os registros são separados em projetos e atividades recorrentes, os nomes novos de colunas são traduzidos
    para os nomes usados pelo portal e o comentário semanal de cada item vira um registro de comentário. */
@@ -892,9 +938,17 @@ if(Array.isArray(DATA.fontes)){DATA.fontes.forEach(f=>{if(!f)return;Object.keys(
     txt.split(/\r?\n+/).map(s=>s.trim()).filter(Boolean).forEach(par=>{
       const m=par.match(/^(\d{1,2}\/\d{1,2}(?:\/\d{2,4})?)\s*[-–—:]?\s*(.*)$/);let data='',texto=par;
       if(m){const p=m[1].split('/');data=`${p[0].padStart(2,'0')}/${p[1].padStart(2,'0')}/${p[2]?(p[2].length===2?'20'+p[2]:p[2]):anoAtual}`;texto=m[2]||par}
-      coms.push({'Nome da Tarefa':'',Data:data,Referência:e['Nome do Projeto/Atividade']??e['Projeto/Atividade'],Etapa:e.Etapa||'','Comentário Semanal':texto,Colaborador:e['Responsável']||'',Observações:'','Área Gestora':e['Área Gestora']});
+      coms.push({'Nome da Tarefa':'',Data:data,Referência:e['Nome do Projeto/Atividade']??e['Projeto/Atividade'],Etapa:e.Etapa||'','Comentário Semanal':texto,Colaborador:e['Responsável']||'',Observações:'','Área Gestora':e['Área Gestora'],_linha:e._linha,_aba:k,_semData:!m});
     })}));
   if(coms.length)DATA.comentarios=(DATA.comentarios||[]).concat(coms);
+  /* Linhas vazias: sem o nome do item (ou da etapa), a linha é ignorada. */
+  const nomeEt=r=>r['Nome do Projeto/Atividade']??r.Projeto??r.Atividade??r.Contrato??r['Atividade Financeira']??'';
+  const CHAVES={projetos:r=>r.Projeto,atividades:r=>r.Atividade,etapasProjetos:nomeEt,etapasAtividades:nomeEt,etapasContratos:nomeEt,etapasFinanceiro:nomeEt,
+    ferramentas:r=>r.Ferramenta,equipe:r=>r.Nome,htmls:r=>r.Projeto??r['Nome do Projeto']??r.Nome??r['Título'],contratos:r=>r.Contrato,
+    financeiro:r=>r['Atividade Financeira']||r['Número da Nota']||r.Fornecedor,comentarios:r=>r['Comentário Semanal']};
+  Object.keys(CHAVES).forEach(k=>{if(!Array.isArray(DATA[k]))return;DATA[k]=DATA[k].filter(r=>{
+    if(r&&typeof r==='object'&&String(CHAVES[k](r)??'').trim())return true;
+    if(r&&typeof r==='object')IGNORADAS.push({aba:k,area:r['Área Gestora']||'',linha:r._linha});return false})});
 })();
 const tabela=k=>Array.isArray(DATA[k])?DATA[k]:[];
 /* Contratos e pagamentos ficam como "Em breve" até a planilha da Controladoria entrar no fluxo.
@@ -1092,6 +1146,25 @@ const EQUIPE=tabela('equipe').filter(e=>txt(e.Nome));
 /* Nome oficial (aba Equipe) a partir de qualquer grafia; quem não está em nenhuma aba Equipe fica de fora das análises. */
 const NOME_EQUIPE=new Map(EQUIPE.map(e=>[norm(e.Nome),txt(e.Nome)]));
 const nomeEquipe=n=>NOME_EQUIPE.get(norm(n))||'';
+/* Nome padronizado: quem está em alguma aba Equipe aparece sempre com o nome escrito lá, qualquer que seja a grafia
+   usada nas outras abas (maiúsculas, acentos, espaços). Nomes fora da Equipe ficam como foram escritos. */
+const nomeCanon=n=>nomeEquipe(n)||txt(n);
+const canonLista=v=>lista(v).map(nomeCanon).join('; ');
+I.todos.forEach(i=>i.resp.forEach((n,k)=>{i.resp[k]=nomeCanon(n)}));
+['etapasProjetos','etapasAtividades','etapasContratos','etapasFinanceiro'].forEach(k=>tabela(k).forEach(e=>{if(txt(e['Responsável']))e['Responsável']=canonLista(e['Responsável'])}));
+I.todos.forEach(i=>(i.etapas||[]).forEach(e=>{if(txt(e['Responsável']))e['Responsável']=canonLista(e['Responsável'])}));
+tabela('comentarios').forEach(c=>{if(txt(c.Colaborador))c.Colaborador=canonLista(c.Colaborador)});
+/* Link direto: cada ficha tem um endereço fixo, feito do tipo e do nome (ex.: #projeto-mapa-de-processos).
+   Com nomes repetidos, entra a área (e um número, se ainda repetir). */
+const slugK=s=>{let k=norm(s).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');if(k.length>80)k=k.slice(0,80).replace(/-[^-]*$/,'');return k||'item'};
+const TIPO_CHAVE={Projeto:'projeto',Atividade:'atividade',Ferramenta:'ferramenta',Contrato:'contrato',Financeiro:'pagamento',HTML:'html'};
+const PAGINA_TIPO={Projeto:'projetos',Atividade:'atividades',Ferramenta:'ferramentas',Contrato:'controladoria',Financeiro:'controladoria',HTML:'htmls'};
+const CHAVE_FICHA=new Map();
+(()=>{const g={};I.todos.forEach(i=>{const k=TIPO_CHAVE[i.tipo]+'-'+slugK(i.titulo);(g[k]=g[k]||[]).push(i)});
+  Object.entries(g).forEach(([k,l])=>l.forEach(i=>{let c=k;if(l.length>1){c=k+'-'+slugK(i.area);const mesma=l.filter(x=>x.area===i.area);if(mesma.length>1)c+='-'+(mesma.indexOf(i)+1)}
+    i.chave=c;CHAVE_FICHA.set(c,{tipo:i.tipo,id:i.id})}));
+  EQUIPE.forEach(e=>{const c='colaborador-'+slugK(e.Nome);if(!CHAVE_FICHA.has(c))CHAVE_FICHA.set(c,{pessoa:e})})})();
+const chavePessoa=e=>'colaborador-'+slugK(e.Nome);
 /* Uma pessoa participa do item quando é responsável por ele ou por alguma de suas etapas (inclusive de meses anteriores). */
 const etapasTodas=i=>(i.ciclos&&i.ciclos.length?unicos([...i.etapas,...i.ciclos.flatMap(c=>c.etapas)]):i.etapas);
 const participantes=i=>i._part||(i._part=unicos([...i.resp,...etapasTodas(i).flatMap(e=>lista(e['Responsável']))].map(norm)));
@@ -1099,8 +1172,9 @@ const temResp=nome=>i=>participantes(i).includes(norm(nome));
 
 /* ---------- Navegação ---------- */
 const PAGINAS=$$('.page').map(p=>p.id);
+let PAGINA_ATUAL='home';
 function mostrar(id){
-  if(!PAGINAS.includes(id))id='home';
+  if(!PAGINAS.includes(id))id='home';PAGINA_ATUAL=id;if(id==='conferencia'&&typeof renderConferencia==='function')renderConferencia();
   $$('.page').forEach(p=>p.hidden=p.id!==id);
   $$('.navigation button').forEach(b=>{const on=b.dataset.page===id;b.classList.toggle('active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   try{history.replaceState(null,'','#'+id)}catch(e){}
@@ -1382,9 +1456,12 @@ const tags=v=>{const l=lista(v);return l.length?l.map(t=>`<span class="tag">${es
 function linhaTempo(et){
   if(!et.length)return '<p class="muted">Nenhuma etapa cadastrada.</p>';
   return `<div class="timeline">${et.map(e=>{
-    const apl=aplicavel(e),b=statusBase(e.Status),outra=b==='Em outra área',venc=etapaVencida(e),c=!apl?'na':b==='Concluído'?'done':outra?'current other':venc?'late':(b==='Em andamento'||b==='Em atraso')?'current':'';
-    const meta=[apl?txt(e.Status)||'Não iniciada':'Não aplicável',[fmt(e['Data Início']),fmt(e['Data Fim'])].filter(Boolean).join(' a '),txt(e['Responsável'])+(txt(e['Área do Responsável'])?` (${txt(e['Área do Responsável'])})`:''),txt(e['Tipo da Etapa']),numero(e['Valor Movimentado'])?'Movimentado '+money(e['Valor Movimentado']):''].filter(s=>s&&s.trim());
-    return `<div class="step ${c}"><i class="dot"></i><div><h4>${esc(e.Etapa||'Etapa')}${venc?`<span class="atraso-tag">Em atraso · previsão ${esc(fmt(e['Previsão da Etapa']))}</span>`:''}</h4><p>${esc(meta.join(' · '))}</p></div></div>`}).join('')}</div>`;
+    const apl=aplicavel(e),b=statusBase(e.Status),outra=b==='Em outra área',venc=etapaVencida(e),c=!apl?'na':b==='Concluído'?'done':outra?'other':(venc||b==='Em atraso')?'late':b==='Em andamento'?'current':(b==='Suspenso'||b==='Cancelado')?'off':'pend';
+    /* Status da etapa (vencida: "Em atraso" no lugar do status), período, responsável (sem nome: a área). */
+    const quem=txt(e['Responsável'])||txt(e['Área do Responsável']);
+    const meta=[[fmt(e['Data Início']),fmt(e['Data Fim'])].filter(Boolean).join(' a '),quem,txt(e['Tipo da Etapa']),numero(e['Valor Movimentado'])?'Movimentado '+money(e['Valor Movimentado']):''].filter(s=>s&&s.trim());
+    const st=venc?'<span class="atraso-tag">Em atraso</span>':esc(apl?txt(e.Status)||'Não iniciada':'Não aplicável');
+    return `<div class="step ${c}"><i class="dot"></i><div><h4>${esc(e.Etapa||'Etapa')}</h4><p>${[st,...meta.map(esc)].join(' · ')}</p></div></div>`}).join('')}</div>`;
 }
 const blocoComentarios=c=>c.length?c.map(x=>`<div class="comment"><b>${esc(fmt(x.Data))}${x.Colaborador?' · '+esc(x.Colaborador):''}${x.Etapa?' · '+esc(x.Etapa):''}</b><p>${esc(x['Comentário Semanal'])}</p></div>`).join(''):'<p class="muted">Nenhum comentário registrado.</p>';
 /* Nome do material tirado do próprio link: arquivo (sem extensão), seção da página (#...) ou o site. */
@@ -1466,13 +1543,23 @@ function fichaHtml(i){const u=urlSegura(i.link);return `
 const FICHAS={Projeto:fichaProjeto,Atividade:fichaAtividade,Ferramenta:fichaFerramenta,Contrato:fichaContrato,Financeiro:fichaFinanceiro,HTML:fichaHtml};
 
 let ultimoFoco=null;
+const acoesModal=ch=>`<div class="modal-acoes"><button type="button" class="modal-link" data-link="${esc(ch)}">Copiar link</button><button type="button" class="modal-close" data-close>Fechar ✕</button></div>`;
+const linkDe=ch=>location.href.split('#')[0]+'#'+ch;
+function copiarLink(btn,ch){
+  const url=linkDe(ch),ok=()=>{btn.textContent='Link copiado ✓';clearTimeout(btn._t);btn._t=setTimeout(()=>{btn.textContent='Copiar link'},2200)};
+  const manual=()=>{const inp=document.createElement('input');inp.className='modal-link-input';inp.readOnly=true;inp.value=url;inp.setAttribute('aria-label','Link da ficha');btn.replaceWith(inp);inp.focus();inp.select()};
+  const reserva=()=>{const t=document.createElement('textarea');t.value=url;t.setAttribute('readonly','');t.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(t);t.select();let feito=false;try{feito=document.execCommand('copy')}catch(e){}t.remove();if(feito)ok();else manual()};
+  try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(ok,reserva);else reserva()}catch(e){reserva()}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('.modal-link');if(b)copiarLink(b,b.dataset.link)});
+const endereco=ch=>{try{history.replaceState(null,'','#'+ch)}catch(e){}};
 function abrirModal(sel){ultimoFoco=document.activeElement;$(sel).hidden=false;document.body.classList.add('no-scroll')}
-function fecharModal(sel){$(sel).hidden=true;if($('#modal').hidden&&$('#reportModal').hidden)document.body.classList.remove('no-scroll');if(ultimoFoco&&ultimoFoco.focus)ultimoFoco.focus()}
+function fecharModal(sel){$(sel).hidden=true;if(sel==='#modal')endereco(PAGINA_ATUAL);if($('#modal').hidden&&$('#reportModal').hidden)document.body.classList.remove('no-scroll');if(ultimoFoco&&ultimoFoco.focus)ultimoFoco.focus()}
 function abrirFicha(tipo,id){
   const i=I.todos.find(x=>x.tipo===tipo&&x.id===id);if(!i)return;
-  $('#modalContent').innerHTML=`<div class="modal-head"><button type="button" class="modal-close" data-close>Fechar ✕</button><span class="modal-kicker">${esc(tipoVisivel(i))}${i.subtipo?' · '+esc(i.subtipo):''} · ${esc(i.area)}</span><h2 id="modalTitle">${esc(i.titulo)}</h2>${i.tipo==='HTML'?'':`<p>${esc(i.status)}</p>`}</div><div class="modal-body">${FICHAS[i.tipo](i)}</div>`;
+  $('#modalContent').innerHTML=`<div class="modal-head">${acoesModal(i.chave)}<span class="modal-kicker">${esc(tipoVisivel(i))}${i.subtipo?' · '+esc(i.subtipo):''} · ${esc(i.area)}</span><h2 id="modalTitle">${esc(i.titulo)}</h2>${i.tipo==='HTML'?'':`<p>${esc(i.status)}</p>`}</div><div class="modal-body">${FICHAS[i.tipo](i)}</div>`;
   if($('#modal').hidden)abrirModal('#modal');
-  $('#modal .modal-box').scrollTop=0;$('#modal .modal-close').focus();
+  $('#modal .modal-box').scrollTop=0;$('#modal .modal-close').focus();endereco(i.chave);
 }
 document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(!o)return;const s=o.dataset.open,k=s.indexOf('|');abrirFicha(s.slice(0,k),s.slice(k+1))});
 ['#modal','#reportModal'].forEach(sel=>$(sel).addEventListener('click',e=>{if(e.target===e.currentTarget||e.target.closest('[data-close]'))fecharModal(sel)}));
@@ -1572,12 +1659,12 @@ function perfil(e){
     const n=et.length,outra=norm(i.area)!==norm(e['Área']);
     return Object.assign({},i,{status:statusPessoa(i,e.Nome),_etapas:`Em ${n} ${n===1?'etapa':'etapas'}${outra?' · '+i.area:''}`,_etapasTip:['Etapas em que participa:',...et.map(x=>`${txt(x.Etapa)||'Etapa'} (${txt(x.Status)||'Não iniciada'})`)].join('\n')})}),bs=meus.map(i=>statusBase(i.status));
   const grupos=[['Projetos',meus.filter(i=>i.tipo==='Projeto')],['Atividades recorrentes',meus.filter(i=>i.tipo==='Atividade')],['Ferramentas',meus.filter(i=>i.tipo==='Ferramenta')],['Contratos',meus.filter(i=>i.tipo==='Contrato')],['Pagamentos',meus.filter(i=>i.tipo==='Financeiro')]].filter(g=>g[1].length);
-  $('#modalContent').innerHTML=`<div class="modal-head person-head"><button type="button" class="modal-close" data-close>Fechar ✕</button>${avatar(e)}<div><span class="modal-kicker">Colaborador · ${esc(e['Área']||'')}</span><h2 id="modalTitle">${esc(e.Nome)}</h2><p>${esc(e.Cargo||'')}</p></div></div>
+  $('#modalContent').innerHTML=`<div class="modal-head person-head">${acoesModal(chavePessoa(e))}${avatar(e)}<div><span class="modal-kicker">Colaborador · ${esc(e['Área']||'')}</span><h2 id="modalTitle">${esc(e.Nome)}</h2><p>${esc(e.Cargo||'')}</p></div></div>
   <div class="modal-body"><div class="detail-kpis three">${kpiDet('Concluídos',String(bs.filter(s=>s==='Concluído').length))}${kpiDet('Em andamento',String(bs.filter(s=>s==='Em andamento'||s==='Em outra área').length))}${kpiDet('Em atraso',String(meus.filter(i=>i.status==='Em atraso').length),'st-late')}</div>
   <div class="detail-grid" style="margin-bottom:13px">${radarPessoa(e.Nome,txt(e['Área']))}</div>
   ${grupos.length?`<div class="detail-grid">${grupos.map(([t,l])=>`<details class="detail-box collapsible"><summary><h3>${t}</h3></summary><div class="collapsible-body">${relacionados(l.slice().sort(ordenar))}</div></details>`).join('')}</div>`:'<p class="muted">Nenhum item atribuído.</p>'}</div>`;
   if($('#modal').hidden)abrirModal('#modal');
-  $('#modal .modal-box').scrollTop=0;$('#modal .modal-close').focus();
+  $('#modal .modal-box').scrollTop=0;$('#modal .modal-close').focus();endereco(chavePessoa(e));
 }
 
 /* ---------- Relatório (impressão / PDF) ---------- */
@@ -1634,6 +1721,110 @@ function setupRelatorio(){
   });
 }
 
+/* ---------- Conferência de dados ----------
+   Aba fora do menu (#conferencia). Lê os mesmos dados do portal e lista o que vale corrigir nas planilhas.
+   Níveis: Corrigir (dado errado), Conferir (pode estar incompleto), Acompanhar (prazo vencido), Informativo. */
+const ABA_NOME={projetos:'Projetos e Atividades',atividades:'Projetos e Atividades',etapasProjetos:'Etapas Projetos',etapasAtividades:'Etapas Atividades',
+  ferramentas:'Ferramentas Estudadas',equipe:'Equipe',htmls:'HTMLs',contratos:'Contratos',financeiro:'Financeiro',etapasContratos:'Etapas Contratos',etapasFinanceiro:'Etapas Financeiro',comentarios:'Comentários'};
+const NIVEIS=['Corrigir','Conferir','Acompanhar','Informativo'];
+let CONF=null;
+function conferir(){
+  if(CONF)return CONF;
+  const L=[],add=(nivel,regra,o)=>L.push(Object.assign({nivel,regra},o));
+  const ehEquipe=n=>NOME_EQUIPE.has(norm(n));
+  const curto=v=>{const s=txt(v).replace(/\s+/g,' ');return s.length>70?s.slice(0,67)+'…':s};
+  const abaItem=i=>i.tipo==='Ferramenta'?'ferramentas':i.tipo==='Contrato'?'contratos':i.tipo==='Financeiro'?'financeiro':i.tipo==='Atividade'?'atividades':'projetos';
+  const base=i=>({area:i.area,aba:abaItem(i),linha:i.raw._linha,item:i.titulo,abrir:i});
+  /* 1. Linhas vazias ignoradas */
+  const grupos={};IGNORADAS.forEach(x=>{const k=x.area+'|'+x.aba;(grupos[k]=grupos[k]||{area:x.area,aba:x.aba,linhas:[]}).linhas.push(x.linha)});
+  Object.values(grupos).forEach(g=>add('Informativo','Linhas vazias ignoradas',{area:g.area,aba:g.aba,item:`${g.linhas.length} ${g.linhas.length===1?'linha':'linhas'}`,
+    detalhe:`Linha${g.linhas.length>1?'s':''} ${g.linhas.filter(Boolean).join(', ')} sem o nome do item. Não aparecem no portal; se não forem usadas, podem ser excluídas da tabela.`}));
+  /* 2. Restos de exemplo em qualquer aba */
+  Object.keys(ABA_NOME).forEach(k=>tabela(k).forEach(r=>{if(!r||typeof r!=='object'||k==='comentarios')return;
+    const col=Object.keys(r).find(c=>!c.startsWith('_')&&typeof r[c]==='string'&&(/(^|[\s:])EXEMPLO\b/.test(r[c])||/linha de exemplo/i.test(r[c])));
+    if(col)add('Corrigir','Texto de exemplo esquecido',{area:r['Área Gestora']||'',aba:k,linha:r._linha,item:txt(r.Projeto||r.Atividade||r.Ferramenta||r.Nome||r['Nome do Projeto/Atividade']||r.Contrato)||'—',
+      detalhe:`Coluna "${col}": ${curto(r[col])}`})}));
+  /* 3. Projetos e atividades */
+  const nomesArea=new Map();
+  [...I.P,...I.A].forEach(i=>{
+    const k=i.tipo+'|'+i.area+'|'+norm(i.titulo);nomesArea.set(k,(nomesArea.get(k)||0)+1);
+    const r=i.raw,b=base(i);
+    if(!i.resp.length)add('Corrigir','Item sem responsável',Object.assign({detalhe:'Preencha "Responsáveis pela Execução do Projeto".'},b));
+    i.resp.filter(n=>!ehEquipe(n)).forEach(n=>add('Conferir','Responsável fora das abas Equipe',Object.assign({detalhe:`"${n}" não está em nenhuma aba Equipe: não entra nas fichas nem nos gráficos da equipe. Confira a grafia ou cadastre a pessoa.`},b)));
+    if(!etapasTodas(i).length)add('Conferir','Item sem etapas',Object.assign({detalhe:`Nenhuma etapa em "${ABA_NOME[i.tipo==='Atividade'?'etapasAtividades':'etapasProjetos']}" com este nome.`},b));
+    if(!toDate(r['Data Início']))add('Conferir','Item sem data de início',Object.assign({detalhe:'Sem data de início, o item não entra no filtro de ano e de período.'},b));
+    if(i.tipo==='Atividade'&&!txt(r.Periodicidade))add('Conferir','Atividade sem periodicidade',Object.assign({detalhe:'Preencha a Periodicidade.'},b));
+    if(i.tipo==='Projeto'&&/^s/i.test(txt(r['Grande Projeto']))&&!urlSegura(r['Link HTML']))add('Conferir','Grande projeto sem link do HTML',Object.assign({detalhe:'Marcado como Grande Projeto, mas sem um link válido em "Link HTML".'},b));
+    if(/(futur|previst|pretend|planejad|\bser(á|ão)(?![a-z])|\bv(ai|ão)\s)/i.test(txt(r['Melhorias Implementadas'])))add('Conferir','Melhoria ainda não implementada',Object.assign({detalhe:`Entra no indicador de melhorias: "${curto(r['Melhorias Implementadas'])}". Se ainda não aconteceu, mova para Pontos de Atenção.`},b));
+    const prevEt=etapasTodas(i).filter(aplicavel).map(e=>toDate(e['Previsão da Etapa'])).filter(Boolean).sort((a,b)=>b-a)[0];
+    if(i.tipo==='Projeto'&&i.previsao&&prevEt&&prevEt>i.previsao)add('Conferir','Prazo do item antes do fim das etapas',Object.assign({detalhe:`Previsão do item: ${fmt(i.previsao)}; a última etapa vai até ${fmt(prevEt)}.`},b));
+  });
+  [...I.P,...I.A].forEach(i=>{if(nomesArea.get(i.tipo+'|'+i.area+'|'+norm(i.titulo))>1)add('Corrigir','Nome repetido na mesma área',Object.assign({detalhe:'Dois itens com o mesmo nome dividem as mesmas etapas. Diferencie os nomes.'},base(i)))});
+  /* 4. Etapas */
+  const existe={etapasProjetos:new Set(I.P.map(i=>i.area+'|'+norm(i.titulo))),etapasAtividades:new Set(I.A.map(i=>i.area+'|'+norm(i.titulo)))};
+  ['etapasProjetos','etapasAtividades'].forEach(k=>tabela(k).forEach(e=>{
+    const nome=txt(e['Nome do Projeto/Atividade']),o={area:e['Área Gestora']||'',aba:k,linha:e._linha,item:`${nome||'—'} · ${txt(e.Etapa)||'etapa sem nome'}`,
+      abrir:[...I.P,...I.A].find(i=>i.area===e['Área Gestora']&&norm(i.titulo)===norm(nome))};
+    if(nome&&!existe[k].has((e['Área Gestora']||'')+'|'+norm(nome)))add('Corrigir','Etapa sem projeto ou atividade correspondente',Object.assign({},o,{detalhe:`Nenhum item com o nome "${curto(nome)}" em Projetos e Atividades. Confira a grafia.`}));
+    if(!txt(e.Etapa))add('Corrigir','Etapa sem nome',Object.assign({},o,{detalhe:'Preencha a coluna Etapa.'}));
+    if(!aplicavel(e))return;
+    const b=statusBase(e.Status),ini=toDate(e['Data Início']),prev=toDate(e['Previsão da Etapa']),fim=toDate(e['Data Fim']),aberta=!ENCERRADOS.has(b);
+    if(!txt(e['Responsável'])&&!txt(e['Área do Responsável']))add('Conferir','Etapa sem responsável',Object.assign({},o,{detalhe:'Sem responsável nem área.'}));
+    /* Responsável de etapa pode ser de fora da equipe (outra área, gestores etc.): não é apontado. */
+    if(!ini)add('Conferir','Etapa sem data de início',Object.assign({},o,{detalhe:'Sem início, a etapa não soma horas de esforço.'}));
+    if(aberta&&!prev)add('Conferir','Etapa sem data de previsão',Object.assign({},o,{detalhe:'Sem previsão, não dá para saber se está em atraso.'}));
+    if(fim&&fim>HOJE)add('Corrigir','Data real de encerramento no futuro',Object.assign({},o,{detalhe:`Data real ${fmt(fim)}. Deixe vazia até a etapa terminar: o esforço usa a previsão enquanto isso.`}));
+    if(b==='Concluído'&&!fim)add('Conferir','Etapa concluída sem data real',Object.assign({},o,{detalhe:'Preencha a Data Real de Encerramento.'}));
+    if(ini&&fim&&fim<ini)add('Corrigir','Data real antes do início',Object.assign({},o,{detalhe:`Início ${fmt(ini)}, encerramento ${fmt(fim)}.`}));
+    if(ini&&prev&&prev<ini)add('Corrigir','Previsão antes do início',Object.assign({},o,{detalhe:`Início ${fmt(ini)}, previsão ${fmt(prev)}.`}));
+    if(etapaVencida(e))add('Acompanhar','Etapa em atraso',Object.assign({},o,{detalhe:`Status "${txt(e.Status)||'Não iniciada'}" com previsão em ${fmt(prev)}. Atualize o status ou a previsão.`}));
+  }));
+  /* 5. Ferramentas */
+  I.F.forEach(i=>{const r=i.raw,b=base(i),ini=toDate(r['Data Início da Pesquisa']),fim=toDate(r['Data Final da Pesquisa']);
+    if(!i.resp.length)add('Corrigir','Item sem responsável',Object.assign({detalhe:'Preencha os responsáveis pelo estudo.'},b));
+    i.resp.filter(n=>!ehEquipe(n)).forEach(n=>add('Conferir','Responsável fora das abas Equipe',Object.assign({detalhe:`"${n}" não está em nenhuma aba Equipe.`},b)));
+    if(!ini)add('Conferir','Ferramenta sem data de início da pesquisa',Object.assign({detalhe:'Sem a data, a ferramenta não entra no filtro de ano e não soma horas.'},b));
+    if(ini&&fim&&fim<ini)add('Corrigir','Data final antes do início',Object.assign({detalhe:`Início ${fmt(ini)}, fim ${fmt(fim)}.`},b));
+    if(!txt(r.Status)||norm(r.Status)==='nao informada')add('Conferir','Ferramenta sem status',Object.assign({detalhe:'Preencha o Status.'},b));
+    if(/(futur|previst|pretend|planejad|\bser(á|ão)(?![a-z])|\bv(ai|ão)\s)/i.test(txt(r['Melhorias Implementadas'])))add('Conferir','Melhoria ainda não implementada',Object.assign({detalhe:`"${curto(r['Melhorias Implementadas'])}"`},b))});
+  /* 6. Comentários sem data no começo */
+  tabela('comentarios').filter(c=>c._semData).forEach(c=>{const it=[...I.P,...I.A].find(i=>norm(i.titulo)===norm(c['Referência'])&&(!c['Área Gestora']||i.area===c['Área Gestora']));
+    add('Conferir','Comentário sem data no início',{area:c['Área Gestora']||'',aba:c._aba||'comentarios',linha:c._linha,item:`${txt(c['Referência'])} · ${txt(c.Etapa)}`,abrir:it,
+      detalhe:`"${curto(c['Comentário Semanal'])}". Comece cada comentário com a data (ex.: 14/12/2026 - texto) para ele entrar no histórico na ordem certa.`})});
+  /* 7. Equipe */
+  const vistos=new Map();EQUIPE.forEach(e=>vistos.set(norm(e.Nome),(vistos.get(norm(e.Nome))||0)+1));
+  EQUIPE.forEach(e=>{const o={area:e['Área Gestora']||txt(e['Área']),aba:'equipe',linha:e._linha,item:txt(e.Nome),abrirPessoa:e};
+    if(vistos.get(norm(e.Nome))>1)add('Corrigir','Pessoa cadastrada mais de uma vez',Object.assign({},o,{detalhe:'O mesmo nome aparece em mais de uma linha das abas Equipe.'}));
+    if(!txt(e['Área']))add('Corrigir','Pessoa sem área',Object.assign({},o,{detalhe:'Preencha a Área: ela define a comparação na ficha.'}));
+    if(!fotoPessoa(e.Nome))add('Informativo','Pessoa sem foto',Object.assign({},o,{detalhe:'Sem "Link da Foto": aparecem as iniciais.'}))});
+  CONF=L;return L;
+}
+function renderConferencia(){
+  const L=conferir(),sa=$('#confArea'),sn=$('#confNivel'),sb=$('#confAba');
+  if(!sa.dataset.ok){sa.dataset.ok=1;
+    sa.insertAdjacentHTML('beforeend',unicos(L.map(x=>x.area).filter(Boolean)).sort((a,b)=>a.localeCompare(b,'pt-BR')).map(a=>`<option>${esc(a)}</option>`).join(''));
+    sn.insertAdjacentHTML('beforeend',NIVEIS.map(n=>`<option>${n}</option>`).join(''));
+    sb.insertAdjacentHTML('beforeend',unicos(L.map(x=>ABA_NOME[x.aba]||x.aba)).sort((a,b)=>a.localeCompare(b,'pt-BR')).map(a=>`<option>${esc(a)}</option>`).join(''));
+    [sa,sn,sb].forEach(s=>s.addEventListener('change',renderConferencia));
+    $('#confLimpar').addEventListener('click',()=>{sa.value='';sn.value='';sb.value='';renderConferencia()});
+    $('#confResumo').addEventListener('click',e=>{const c=e.target.closest('.conf-chip');if(!c)return;sn.value=sn.value===c.dataset.nivel?'':c.dataset.nivel;renderConferencia()});
+    $('#confLista').addEventListener('click',e=>{const b=e.target.closest('[data-pessoa]');if(b)perfil(EQUIPE[+b.dataset.pessoa])});
+  }
+  const F=L.filter(x=>(!sa.value||x.area===sa.value)&&(!sb.value||(ABA_NOME[x.aba]||x.aba)===sb.value));
+  const V=F.filter(x=>!sn.value||x.nivel===sn.value);
+  $('#confTotal').textContent=`${L.length} ${L.length===1?'ponto':'pontos'} · dados de ${dataAtualizacao()}`;
+  $('#confResumo').innerHTML=NIVEIS.map(n=>{const q=F.filter(x=>x.nivel===n).length;return `<button type="button" class="conf-chip" data-nivel="${n}" aria-pressed="${sn.value===n}"><span class="nivel n-${norm(n)}">${n}</span><b>${q}</b></button>`}).join('');
+  if(!V.length){$('#confLista').innerHTML=`<div class="conf-ok">${L.length?'Nada neste filtro.':'Nenhum ponto a corrigir. As planilhas estão em ordem.'}</div>`;return}
+  const ordem=x=>NIVEIS.indexOf(x.nivel);
+  const regras=unicos(V.slice().sort((a,b)=>ordem(a)-ordem(b)).map(x=>x.regra));
+  $('#confLista').innerHTML=regras.map(rg=>{const l=V.filter(x=>x.regra===rg);
+    return `<details class="conf-grupo"${ordem(l[0])<2?' open':''}><summary>${esc(rg)}<small>${l.length}</small></summary>${l.map(x=>{
+      const onde=[x.area,ABA_NOME[x.aba]||x.aba,x.linha?'linha '+x.linha:''].filter(Boolean).join(' · ');
+      const attr=x.abrir?`data-open="${esc(x.abrir.tipo)}|${esc(x.abrir.id)}"`:x.abrirPessoa?`data-pessoa="${EQUIPE.indexOf(x.abrirPessoa)}"`:'';
+      const tag=attr?'button':'div';
+      return `<${tag} ${tag==='button'?'type="button" ':''}class="conf-row" ${attr}><span class="nivel n-${norm(x.nivel)}">${esc(x.nivel)}</span><span class="onde">${esc(onde)}</span><span class="item">${esc(x.item)}</span><span class="det">${esc(x.detalhe)}</span></${tag}>`}).join('')}</details>`}).join('');
+}
+
 /* ---------- Inicialização ---------- */
 $('#lastUpdated').textContent=dataAtualizacao();
 setupHome();renderHome();
@@ -1650,7 +1841,15 @@ if(!CONTROLADORIA_LIBERADA){
 Object.keys(LISTAS).forEach(setupLista);
 setupPessoas();
 setupRelatorio();
-mostrar((location.hash||'#home').slice(1));
+/* Endereço com # abre a página, a ficha (#projeto-...) ou o colaborador (#colaborador-...). */
+function abrirPeloEndereco(){
+  const h=decodeURIComponent((location.hash||'#home').slice(1)),alvo=CHAVE_FICHA.get(h);
+  if(!alvo){mostrar(h);return}
+  mostrar(alvo.pessoa?'colaboradores':PAGINA_TIPO[alvo.tipo]);
+  if(alvo.pessoa)perfil(alvo.pessoa);else abrirFicha(alvo.tipo,alvo.id);
+}
+abrirPeloEndereco();
+addEventListener('hashchange',abrirPeloEndereco);
 })();
 </script>
 </body>
